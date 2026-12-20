@@ -97,6 +97,12 @@ export const AGENTS: AgentConfig[] = [
     command: "kiro-cli",
     args: ["acp"],
   },
+  {
+    id: "rovo",
+    name: "Rovo CLI",
+    command: "rovo",
+    args: ["acp"],
+  },
 ];
 
 const TEST_AGENT_COMMAND = process.env.VSCODE_ACP_TEST_AGENT_COMMAND;

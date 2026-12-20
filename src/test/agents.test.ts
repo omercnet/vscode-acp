@@ -1,5 +1,10 @@
 import * as assert from "assert";
-import { AGENTS, getAgent, getDefaultAgent } from "../acp/agents";
+import {
+  AGENTS,
+  getAgent,
+  getAgentsWithStatus,
+  getDefaultAgent,
+} from "../acp/agents";
 
 suite("agents", () => {
   suite("AGENTS", () => {
@@ -33,9 +38,34 @@ suite("agents", () => {
       assert.ok(claude, "claude-code agent should exist");
       assert.strictEqual(claude?.command, "npx");
     });
+
+    test("should start the standalone Rovo CLI in ACP mode", () => {
+      assert.deepStrictEqual(getAgent("rovo"), {
+        id: "rovo",
+        name: "Rovo CLI",
+        command: "rovo",
+        args: ["acp"],
+      });
+    });
   });
 
   suite("getAgent", () => {
+    test("should discover a Rovo override without changing the ACP arguments", () => {
+      const env = { PATH: "" };
+      const missing = getAgentsWithStatus({ env }).find((a) => a.id === "rovo");
+      assert.strictEqual(missing?.available, false);
+
+      // Use a known executable for discovery only. No agent is started.
+      const configured = getAgentsWithStatus({
+        env,
+        agentPaths: { rovo: process.execPath },
+      }).find((a) => a.id === "rovo");
+      assert.strictEqual(configured?.available, true);
+      assert.strictEqual(configured.command, process.execPath);
+      assert.deepStrictEqual(configured.args, ["acp"]);
+      assert.strictEqual(getAgent("rovo")?.command, "rovo");
+    });
+
     test("should return agent by id", () => {
       const agent = getAgent("opencode");
       assert.ok(agent, "agent should be defined");
