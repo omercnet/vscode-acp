@@ -30,6 +30,7 @@ You need at least one ACP-compatible agent installed:
 
 - **[OpenCode](https://github.com/sst/opencode)**
 - **[Claude Code](https://claude.ai/code)**
+- **[Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta)** — Run `rovo` in a terminal first and sign in if prompted.
 
 ## Installation
 
@@ -134,6 +135,10 @@ extension hosts.
 | ----------- | ---------- | ------------- |
 | OpenCode    | `opencode` | Checks `PATH` |
 | Claude Code | `npx`      | Checks `PATH` |
+| Rovo CLI    | `rovo acp` | Checks `PATH` |
+
+For Rovo CLI, use the agent ID `rovo`. If you set an executable path, point it
+at the standalone `rovo` binary. The extension adds the `acp` argument.
 
 Use `vscode-acp.agentPaths` to map an agent ID to an absolute executable path
 when the command is not on `PATH`. User-level overrides remain available in
